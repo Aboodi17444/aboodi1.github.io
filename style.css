@@ -1,7 +1,3 @@
-/* ABDULLA FITNESS - ELITE BRANDING CSS
-   Färgschema: Svart, Aggressiv Röd (#d40000), Guld (#c5a059)
-*/
-
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;900&display=swap');
 
 :root {
@@ -14,7 +10,6 @@
     --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* GRUNDLÄGGANDE STIL */
 * {
     margin: 0;
     padding: 0;
@@ -23,21 +18,70 @@
 
 body {
     font-family: 'Roboto', sans-serif;
-    background-color: var(--dark-bg);
+    background: var(--dark-bg);
     color: white;
     line-height: 1.6;
     overflow-x: hidden;
+    /* FIX: Tvingar footern till botten */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-h1, h2, h3 {
+main {
+    /* FIX: Låter huvudinnehållet expandera och trycka ner footern */
+    flex-grow: 1;
+}
+
+h1,
+h2,
+h3,
+.cta-btn,
+.overlay span,
+.price {
     font-family: 'Oswald', sans-serif;
     text-transform: uppercase;
     letter-spacing: 2px;
 }
 
-/* NAVIGERING */
+.hero,
+.overlay,
+.about-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero,
+.about-hero {
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1500');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero,
+.hero-overlay,
+.about-hero,
+.about-cta,
+.contact,
+footer {
+    text-align: center;
+}
+
+.cta-btn,
+nav a,
+.overlay,
+.vision-item,
+.price-card {
+    transition: var(--transition);
+}
+
+/* NAVIGATION */
+
 header {
-    background: rgba(0, 0, 0, 0.95);
+    background: rgba(0,0,0,0.95);
     padding: 20px 8%;
     display: flex;
     justify-content: space-between;
@@ -68,9 +112,9 @@ nav a {
     text-decoration: none;
     margin-left: 30px;
     font-weight: 900;
-    font-size: 0.85rem;
+    /* FIX: Större fontstorlek för bättre läsbarhet och klickbarhet */
+    font-size: 1.25rem;
     letter-spacing: 1px;
-    transition: var(--transition);
 }
 
 nav a:hover {
@@ -79,16 +123,9 @@ nav a:hover {
 }
 
 /* HERO */
+
 .hero {
     height: 90vh;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
-                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1500');
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
 }
 
 .hero h1 {
@@ -104,16 +141,63 @@ nav a:hover {
     font-size: 1.1rem;
     display: inline-block;
     margin: 25px 0;
-    transform: skew(-15deg); /* Ger en snabb/aggressiv look */
+    transform: skew(-15deg);
 }
 
-/* MEDLEMSKAP - CARDS & HOVER */
+/* BUTTONS / CTA */
+
+.cta-btn {
+    padding: 16px 50px;
+    background: var(--red);
+    border: none;
+    color: white;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(212,0,0,0.3);
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+.cta-btn::before,
+.price-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+}
+
+.cta-btn::before {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: 0.5s;
+}
+
+.cta-btn:hover::before,
+.price-card:hover::after {
+    left: 100%;
+}
+
+.cta-btn:hover {
+    background: white;
+    color: black;
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(212,0,0,0.5);
+}
+
+/* PRICE CARDS */
+
 .price-container {
     display: flex;
     justify-content: center;
+    align-items: stretch; /* FIX: Gör att alla kort blir exakt lika höga horisontellt */
     gap: 30px;
     flex-wrap: wrap;
-    padding: 60px 5%;
+    padding: 100px 5% 60px; /* Ökad top-padding för att ge plats åt badgen */
 }
 
 .price-card {
@@ -121,69 +205,76 @@ nav a:hover {
     padding: 50px 30px;
     width: 320px;
     border: 1px solid #222;
-    transition: var(--transition);
     position: relative;
-    overflow: hidden;
+    overflow: visible; /* FIX: Krävs för att badgen ska kunna sticka ut ovanför */
+    display: flex;
+    flex-direction: column;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: subpixel-antialiased;
 }
 
-/* Hover-effekt för korten */
 .price-card:hover {
-    transform: translateY(-20px) scale(1.02);
+    transform: translateY(-15px) scale(1.02);
     border-color: var(--red);
-    box-shadow: 0 20px 50px rgba(212, 0, 0, 0.25);
     background: #181818;
+    box-shadow: 0 20px 50px rgba(212,0,0,0.25);
+    z-index: 10;
 }
 
 .price-card.elite:hover {
     border-color: var(--gold);
-    box-shadow: 0 20px 50px rgba(197, 160, 89, 0.2);
+    box-shadow: 0 20px 50px rgba(197,160,89,0.2);
 }
 
-/* Bakgrunds-effekt vid hover */
-.price-card::after {
-    content: '';
+/* FIX: Absolut positionerad så den inte trycker ner innehållet inuti kortet */
+.badge {
     position: absolute;
-    top: 0; left: -100%;
-    width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
-    transition: 0.5s;
-}
-
-.price-card:hover::after {
-    left: 100%;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--red);
+    color: white;
+    padding: 8px 16px;
+    font-weight: 900;
+    font-size: 0.85rem;
+    z-index: 11;
+    white-space: nowrap;
 }
 
 .price {
     font-size: 3.5rem;
     color: var(--red);
-    font-family: 'Oswald';
     margin: 20px 0;
 }
 
-.elite .price { color: var(--gold); }
+.elite .price {
+    color: var(--gold);
+}
 
-.cta-btn {
+.price-card ul {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.price-card li {
+    margin: 12px 0;
+    color: var(--gray-text);
+}
+
+.price-container .cta-btn {
     width: 100%;
-    padding: 15px;
-    background: var(--red);
-    border: none;
-    color: white;
-    font-weight: 900;
-    font-family: 'Oswald';
-    cursor: pointer;
-    transition: var(--transition);
+    margin-top: auto; /* Trycker ner knappen till botten av kortet så alla knappar linjerar */
 }
 
-.price-card:hover .cta-btn {
-    background: white;
-    color: black;
-    transform: scale(1.05);
-}
+/* GALLERY */
 
-/* GALLERI */
-.gallery-grid {
+.gallery-grid,
+.vision-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+.gallery-grid {
     gap: 15px;
     padding: 20px;
 }
@@ -209,13 +300,9 @@ nav a:hover {
 
 .overlay {
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(212, 0, 0, 0.7);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    inset: 0;
+    background: rgba(212,0,0,0.7);
     opacity: 0;
-    transition: var(--transition);
 }
 
 .gallery-item:hover .overlay {
@@ -223,65 +310,303 @@ nav a:hover {
 }
 
 .overlay span {
-    font-family: 'Oswald';
     font-size: 2rem;
     border: 3px solid white;
     padding: 10px 20px;
 }
 
-/* OM OSS SPECIALEFFEKTER */
+/* TESTIMONIALS */
+
+.testimonials {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.testimonial-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.testimonial-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border: 1px solid #222;
+    width: 100%;
+    max-width: 450px;
+}
+
+.testimonial-card h4 {
+    color: var(--red);
+    margin-top: 15px;
+}
+
+/* SOCIAL FEED */
+
+.social-feed {
+    padding: 60px 10%;
+    text-align: center;
+    background: #0a0a0a;
+}
+
+.social-feed h2 {
+    margin-bottom: 10px;
+}
+
+.social-feed p {
+    margin-bottom: 25px;
+    color: var(--gray-text);
+}
+
+/* ABOUT */
+
+.about-hero {
+    height: 60vh;
+}
+
+.hero-overlay h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 0.9;
+    margin-bottom: 20px;
+}
+
+.hero-overlay p {
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+
+.story-section {
+    background: var(--dark-bg);
+    padding: 80px 0;
+}
+
 .story-container {
     display: flex;
     align-items: center;
-    gap: 60px;
-    padding: 100px 10%;
+    gap: 80px;
+    padding: 0 10%;
     max-width: 1400px;
     margin: auto;
+}
+
+/* FIX: Centrerad text i stället för blandat, skapar bättre visuell balans */
+.story-text {
+    flex: 1;
+    text-align: center;
+}
+
+.story-text h2,
+.contact h2 {
+    font-size: 2.5rem;
+}
+
+.story-text h2 {
+    margin-bottom: 30px;
+    color: var(--red);
+}
+
+.story-text p,
+.vision-item p,
+.contact > p,
+.contact-details p {
+    color: var(--gray-text);
+}
+
+.story-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.story-image {
+    flex: 0 0 auto;
+    min-width: 400px;
 }
 
 .story-image img {
     width: 100%;
     max-width: 500px;
-    border-radius: 2px;
-    filter: sepia(1) hue-rotate(-50deg) saturate(3); /* Ger en mörk-röd retro-ton */
-    box-shadow: 20px 20px 0px var(--red);
+    filter: sepia(1) hue-rotate(-50deg) saturate(3);
+    box-shadow: 20px 20px 0 var(--red);
 }
 
-/* KONTAKTFORMULÄR */
+.vision-grid {
+    gap: 40px;
+    padding: 80px 10%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.vision-item {
+    background: var(--card-bg);
+    padding: 40px;
+    border: 1px solid #222;
+    border-left: 4px solid var(--red);
+    text-align: left;
+}
+
+.vision-item:hover {
+    transform: translateX(10px);
+    border-left-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(212,0,0,0.15);
+}
+
+.vision-item .icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.vision-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.vision-item p {
+    line-height: 1.7;
+}
+
+.about-cta {
+    padding: 80px 10%;
+    background: linear-gradient(135deg, rgba(212,0,0,0.1) 0%, rgba(197,160,89,0.05) 100%);
+}
+
+.about-cta h2 {
+    margin-bottom: 30px;
+}
+
+/* CONTACT */
+
+.contact {
+    padding: 80px 10%;
+}
+
+.contact > p {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
 .contact form {
     max-width: 600px;
     margin: 40px auto;
+    text-align: left;
 }
 
-input, textarea {
+.contact form label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input,
+textarea {
+    width: 100%;
     background: transparent;
     border: none;
     border-bottom: 2px solid #333;
     padding: 15px;
     color: white;
     font-size: 1rem;
-    transition: 0.3s;
     margin-bottom: 20px;
+    transition: 0.3s;
 }
 
-input:focus, textarea:focus {
+input:focus,
+textarea:focus {
     border-bottom-color: var(--red);
     background: rgba(255,255,255,0.02);
 }
 
-/* FOOTER */
-footer {
-    padding: 60px;
+#response {
+    margin-top: 20px;
+    font-size: 1.1rem;
     text-align: center;
+}
+
+.contact-details {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid #333;
+}
+
+.contact-details p {
+    font-size: 1.1rem;
+    margin: 10px 0;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px;
     background: #000;
     border-top: 1px solid #222;
 }
 
-/* RESPONSIVE FIXES */
+/* ACCESSIBILITY */
+
+a:focus,
+button:focus,
+.cta-btn:focus,
+input:focus,
+textarea:focus {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 20px;
+    background: var(--red);
+    color: white;
+    padding: 12px 20px;
+    z-index: 5000;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.skip-link:focus {
+    top: 20px;
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 768px) {
-    header { flex-direction: column; padding: 20px; }
-    nav ul { margin-top: 15px; }
-    nav a { margin: 0 10px; }
-    .story-container { flex-direction: column; text-align: center; }
-    .hero h1 { font-size: 3.5rem; }
+    header,
+    .story-container {
+        flex-direction: column;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    nav ul {
+        margin-top: 15px;
+    }
+
+    nav a {
+        margin: 0 10px;
+        font-size: 1.1rem;
+    }
+
+    .story-container {
+        text-align: center;
+        gap: 40px;
+    }
+
+    .story-image {
+        min-width: auto;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .vision-grid {
+        grid-template-columns: 1fr;
+    }
 }
